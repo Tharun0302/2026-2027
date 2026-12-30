@@ -1,0 +1,312 @@
+{
+  "preprocessing": "pcg-1.1",
+  "fs": 2000,
+  "band": [
+    20,
+    400
+  ],
+  "classes": {
+    "0": "normal",
+    "1": "abnormal"
+  },
+  "records": 4486,
+  "sources": {
+    "a": {
+      "count": 392,
+      "abnormal": 276,
+      "splits": {
+        "train": 0,
+        "val": 0,
+        "test": 392
+      }
+    },
+    "b": {
+      "count": 368,
+      "abnormal": 73,
+      "splits": {
+        "train": 0,
+        "val": 368,
+        "test": 0
+      }
+    },
+    "c": {
+      "count": 27,
+      "abnormal": 20,
+      "splits": {
+        "train": 27,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "circor": {
+      "count": 1612,
+      "abnormal": 358,
+      "splits": {
+        "train": 1612,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "d": {
+      "count": 52,
+      "abnormal": 26,
+      "splits": {
+        "train": 52,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "e": {
+      "count": 1926,
+      "abnormal": 146,
+      "splits": {
+        "train": 1926,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "f": {
+      "count": 109,
+      "abnormal": 31,
+      "splits": {
+        "train": 109,
+        "val": 0,
+        "test": 0
+      }
+    }
+  },
+  "version": "pcg-v5",
+  "selected": "phase-focused",
+  "components": {
+    "hybrid": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum",
+      "phase-dynamic",
+      "adapted",
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ],
+    "compact": [
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ],
+    "phase-focused": [
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ],
+    "neural": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum",
+      "phase-dynamic",
+      "adapted",
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ]
+  },
+  "weights": {
+    "hybrid": {
+      "cnn": 1,
+      "cnn-gru": 1,
+      "phase-spectrum": 1,
+      "phase-dynamic": 1,
+      "adapted": 1,
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 3,
+      "contrast": 4
+    },
+    "compact": {
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 2,
+      "contrast": 2
+    },
+    "phase-focused": {
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 4,
+      "contrast": 4
+    },
+    "neural": {
+      "cnn": 1,
+      "cnn-gru": 1,
+      "phase-spectrum": 1,
+      "phase-dynamic": 1,
+      "adapted": 1,
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 3,
+      "contrast": 1
+    }
+  },
+  "runs": {
+    "hybrid": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            121,
+            174
+          ],
+          [
+            13,
+            60
+          ]
+        ],
+        "accuracy": 0.49184782608695654,
+        "balanced_accuracy": 0.6160436498723009,
+        "sensitivity": 0.821917808219178,
+        "specificity": 0.4101694915254237,
+        "precision": 0.2564102564102564,
+        "f1": 0.39087947882736157,
+        "auc": 0.7763176224750405
+      },
+      "threshold": 0.11554851158679577
+    },
+    "compact": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            148,
+            147
+          ],
+          [
+            13,
+            60
+          ]
+        ],
+        "accuracy": 0.5652173913043478,
+        "balanced_accuracy": 0.6618063617367076,
+        "sensitivity": 0.821917808219178,
+        "specificity": 0.5016949152542373,
+        "precision": 0.2898550724637681,
+        "f1": 0.42857142857142855,
+        "auc": 0.7959136289760854
+      },
+      "threshold": 0.11294638295124425
+    },
+    "phase-focused": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            161,
+            134
+          ],
+          [
+            13,
+            60
+          ]
+        ],
+        "accuracy": 0.6005434782608695,
+        "balanced_accuracy": 0.6838402600417923,
+        "sensitivity": 0.821917808219178,
+        "specificity": 0.5457627118644067,
+        "precision": 0.30927835051546393,
+        "f1": 0.449438202247191,
+        "auc": 0.8001857441374507
+      },
+      "threshold": 0.10836507567774263,
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            63,
+            53
+          ],
+          [
+            72,
+            204
+          ]
+        ],
+        "accuracy": 0.6811224489795918,
+        "balanced_accuracy": 0.6411169415292354,
+        "sensitivity": 0.7391304347826086,
+        "specificity": 0.5431034482758621,
+        "precision": 0.7937743190661478,
+        "f1": 0.7654784240150094,
+        "auc": 0.7395989505247376
+      },
+      "eligible_test": {
+        "count": 219,
+        "confusion": [
+          [
+            45,
+            30
+          ],
+          [
+            52,
+            92
+          ]
+        ],
+        "accuracy": 0.6255707762557078,
+        "balanced_accuracy": 0.6194444444444445,
+        "sensitivity": 0.6388888888888888,
+        "specificity": 0.6,
+        "precision": 0.7540983606557377,
+        "f1": 0.6917293233082706,
+        "auc": 0.7068518518518518
+      }
+    },
+    "neural": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            130,
+            165
+          ],
+          [
+            13,
+            60
+          ]
+        ],
+        "accuracy": 0.5163043478260869,
+        "balanced_accuracy": 0.6312978871604364,
+        "sensitivity": 0.821917808219178,
+        "specificity": 0.4406779661016949,
+        "precision": 0.26666666666666666,
+        "f1": 0.40268456375838924,
+        "auc": 0.7680055723241235
+      },
+      "threshold": 0.11216079784505097
+    }
+  },
+  "validation_sensitivity_target": 0.82,
+  "checkpoints": {
+    "refined-spectrum": {
+      "parent": "phase-spectrum",
+      "seed": 203,
+      "epoch": 2,
+      "validation_auc": 0.7335500348270259,
+      "records": 3723,
+      "windows": 17443
+    },
+    "refined-dynamic": {
+      "parent": "phase-dynamic",
+      "seed": 207,
+      "epoch": 1,
+      "validation_auc": 0.7262131413977246,
+      "records": 3723,
+      "windows": 17443
+    },
+    "specialist": {
+      "seed": 311,
+      "epoch": 11,
+      "validation_auc": 0.784861852797771,
+      "records": 1612,
+      "windows": 6091
+    }
+  }
+}

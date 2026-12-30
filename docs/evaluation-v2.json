@@ -1,0 +1,294 @@
+{
+  "version": "cinc16-v2",
+  "channel_centered": true,
+  "preprocessing": "pcg-1.0",
+  "band": [
+    20,
+    400
+  ],
+  "fs": 2000,
+  "classes": {
+    "0": "normal",
+    "1": "abnormal"
+  },
+  "records": 3153,
+  "rate_gate_rejected": 2278,
+  "unsure": 279,
+  "sources": {
+    "a": {
+      "count": 409,
+      "abnormal": 292,
+      "rate_rejected": 377,
+      "unsure": 17
+    },
+    "b": {
+      "count": 490,
+      "abnormal": 104,
+      "rate_rejected": 484,
+      "unsure": 122
+    },
+    "c": {
+      "count": 31,
+      "abnormal": 24,
+      "rate_rejected": 28,
+      "unsure": 4
+    },
+    "d": {
+      "count": 55,
+      "abnormal": 28,
+      "rate_rejected": 48,
+      "unsure": 3
+    },
+    "e": {
+      "count": 2054,
+      "abnormal": 183,
+      "rate_rejected": 1228,
+      "unsure": 128
+    },
+    "f": {
+      "count": 114,
+      "abnormal": 34,
+      "rate_rejected": 113,
+      "unsure": 5
+    }
+  },
+  "runs": {
+    "filtered-cnn": {
+      "threshold": 0.6962010264396667,
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            280,
+            15
+          ],
+          [
+            64,
+            9
+          ]
+        ],
+        "sensitivity": 0.1232876712328767,
+        "specificity": 0.9491525423728814,
+        "precision": 0.375,
+        "f1": 0.18556701030927836,
+        "auc": 0.4439284885070815
+      },
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            105,
+            11
+          ],
+          [
+            252,
+            24
+          ]
+        ],
+        "sensitivity": 0.08695652173913043,
+        "specificity": 0.9051724137931034,
+        "precision": 0.6857142857142857,
+        "f1": 0.15434083601286175,
+        "auc": 0.518928035982009
+      },
+      "by_source": {
+        "a": {
+          "count": 392,
+          "confusion": [
+            [
+              105,
+              11
+            ],
+            [
+              252,
+              24
+            ]
+          ],
+          "sensitivity": 0.08695652173913043,
+          "specificity": 0.9051724137931034,
+          "precision": 0.6857142857142857,
+          "f1": 0.15434083601286175,
+          "auc": 0.518928035982009
+        }
+      }
+    },
+    "filtered-bilstm": {
+      "threshold": 0.48699210087458294,
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            19,
+            276
+          ],
+          [
+            3,
+            70
+          ]
+        ],
+        "sensitivity": 0.958904109589041,
+        "specificity": 0.06440677966101695,
+        "precision": 0.2023121387283237,
+        "f1": 0.3341288782816229,
+        "auc": 0.473136754121198
+      },
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            5,
+            111
+          ],
+          [
+            9,
+            267
+          ]
+        ],
+        "sensitivity": 0.967391304347826,
+        "specificity": 0.04310344827586207,
+        "precision": 0.7063492063492064,
+        "f1": 0.8165137614678899,
+        "auc": 0.4872563718140929
+      },
+      "by_source": {
+        "a": {
+          "count": 392,
+          "confusion": [
+            [
+              5,
+              111
+            ],
+            [
+              9,
+              267
+            ]
+          ],
+          "sensitivity": 0.967391304347826,
+          "specificity": 0.04310344827586207,
+          "precision": 0.7063492063492064,
+          "f1": 0.8165137614678899,
+          "auc": 0.4872563718140929
+        }
+      }
+    },
+    "raw-cnn": {
+      "threshold": 0.5238701701164246,
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            210,
+            85
+          ],
+          [
+            39,
+            34
+          ]
+        ],
+        "sensitivity": 0.4657534246575342,
+        "specificity": 0.711864406779661,
+        "precision": 0.2857142857142857,
+        "f1": 0.3541666666666667,
+        "auc": 0.5924309263988855
+      },
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            109,
+            7
+          ],
+          [
+            251,
+            25
+          ]
+        ],
+        "sensitivity": 0.09057971014492754,
+        "specificity": 0.9396551724137931,
+        "precision": 0.78125,
+        "f1": 0.16233766233766234,
+        "auc": 0.4834457771114443
+      },
+      "by_source": {
+        "a": {
+          "count": 392,
+          "confusion": [
+            [
+              109,
+              7
+            ],
+            [
+              251,
+              25
+            ]
+          ],
+          "sensitivity": 0.09057971014492754,
+          "specificity": 0.9396551724137931,
+          "precision": 0.78125,
+          "f1": 0.16233766233766234,
+          "auc": 0.4834457771114443
+        }
+      }
+    },
+    "raw-bilstm": {
+      "threshold": 0.44624971350034076,
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            200,
+            95
+          ],
+          [
+            21,
+            52
+          ]
+        ],
+        "sensitivity": 0.7123287671232876,
+        "specificity": 0.6779661016949152,
+        "precision": 0.35374149659863946,
+        "f1": 0.4727272727272727,
+        "auc": 0.6981657766426747
+      },
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            97,
+            19
+          ],
+          [
+            187,
+            89
+          ]
+        ],
+        "sensitivity": 0.322463768115942,
+        "specificity": 0.8362068965517241,
+        "precision": 0.8240740740740741,
+        "f1": 0.4635416666666667,
+        "auc": 0.5782108945527236
+      },
+      "by_source": {
+        "a": {
+          "count": 392,
+          "confusion": [
+            [
+              97,
+              19
+            ],
+            [
+              187,
+              89
+            ]
+          ],
+          "sensitivity": 0.322463768115942,
+          "specificity": 0.8362068965517241,
+          "precision": 0.8240740740740741,
+          "f1": 0.4635416666666667,
+          "auc": 0.5782108945527236
+        }
+      }
+    }
+  },
+  "selected": "raw-bilstm"
+}

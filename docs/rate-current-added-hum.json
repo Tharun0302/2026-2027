@@ -1,0 +1,60 @@
+{
+  "overall": {
+    "eligible": 2833,
+    "estimated": 0,
+    "within5": 0,
+    "over10": 0,
+    "mae": null,
+    "median_error": null
+  },
+  "sources": {
+    "a": {
+      "eligible": 392,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    },
+    "b": {
+      "eligible": 366,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    },
+    "c": {
+      "eligible": 16,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    },
+    "d": {
+      "eligible": 52,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    },
+    "e": {
+      "eligible": 1899,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    },
+    "f": {
+      "eligible": 108,
+      "estimated": 0,
+      "within5": 0,
+      "over10": 0,
+      "mae": null,
+      "median_error": null
+    }
+  }
+}

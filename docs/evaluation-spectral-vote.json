@@ -1,0 +1,243 @@
+{
+  "preprocessing": "pcg-1.1",
+  "fs": 2000,
+  "band": [
+    20,
+    400
+  ],
+  "classes": {
+    "0": "normal",
+    "1": "abnormal"
+  },
+  "records": 4486,
+  "sources": {
+    "a": {
+      "count": 392,
+      "abnormal": 276,
+      "splits": {
+        "train": 0,
+        "val": 0,
+        "test": 392
+      }
+    },
+    "b": {
+      "count": 368,
+      "abnormal": 73,
+      "splits": {
+        "train": 0,
+        "val": 368,
+        "test": 0
+      }
+    },
+    "c": {
+      "count": 27,
+      "abnormal": 20,
+      "splits": {
+        "train": 27,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "circor": {
+      "count": 1612,
+      "abnormal": 358,
+      "splits": {
+        "train": 1612,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "d": {
+      "count": 52,
+      "abnormal": 26,
+      "splits": {
+        "train": 52,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "e": {
+      "count": 1926,
+      "abnormal": 146,
+      "splits": {
+        "train": 1926,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "f": {
+      "count": 109,
+      "abnormal": 31,
+      "splits": {
+        "train": 109,
+        "val": 0,
+        "test": 0
+      }
+    }
+  },
+  "version": "pcg-v5",
+  "selected": "spectral-vote",
+  "components": {
+    "equal-vote": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum",
+      "phase-dynamic",
+      "adapted",
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ],
+    "spectral-vote": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum",
+      "phase-dynamic",
+      "adapted",
+      "refined-spectrum",
+      "refined-dynamic",
+      "specialist",
+      "contrast"
+    ]
+  },
+  "weights": {
+    "equal-vote": {
+      "cnn": 1,
+      "cnn-gru": 1,
+      "phase-spectrum": 1,
+      "phase-dynamic": 1,
+      "adapted": 1,
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 1,
+      "contrast": 1
+    },
+    "spectral-vote": {
+      "cnn": 1,
+      "cnn-gru": 1,
+      "phase-spectrum": 1,
+      "phase-dynamic": 1,
+      "adapted": 1,
+      "refined-spectrum": 1,
+      "refined-dynamic": 1,
+      "specialist": 1,
+      "contrast": 2
+    }
+  },
+  "runs": {
+    "equal-vote": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            88,
+            207
+          ],
+          [
+            8,
+            65
+          ]
+        ],
+        "accuracy": 0.4157608695652174,
+        "balanced_accuracy": 0.5943580218249361,
+        "sensitivity": 0.8904109589041096,
+        "specificity": 0.2983050847457627,
+        "precision": 0.23897058823529413,
+        "f1": 0.37681159420289856,
+        "auc": 0.7635941490596703
+      },
+      "threshold": 0.14018227415600337
+    },
+    "spectral-vote": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            91,
+            204
+          ],
+          [
+            8,
+            65
+          ]
+        ],
+        "accuracy": 0.42391304347826086,
+        "balanced_accuracy": 0.599442767587648,
+        "sensitivity": 0.8904109589041096,
+        "specificity": 0.30847457627118646,
+        "precision": 0.241635687732342,
+        "f1": 0.38011695906432746,
+        "auc": 0.7691200371488276
+      },
+      "threshold": 0.14247854751583489,
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            56,
+            60
+          ],
+          [
+            45,
+            231
+          ]
+        ],
+        "accuracy": 0.7321428571428571,
+        "balanced_accuracy": 0.6598575712143928,
+        "sensitivity": 0.8369565217391305,
+        "specificity": 0.4827586206896552,
+        "precision": 0.7938144329896907,
+        "f1": 0.8148148148148148,
+        "auc": 0.7616816591704147
+      },
+      "eligible_test": {
+        "count": 219,
+        "confusion": [
+          [
+            44,
+            31
+          ],
+          [
+            32,
+            112
+          ]
+        ],
+        "accuracy": 0.7123287671232876,
+        "balanced_accuracy": 0.6822222222222223,
+        "sensitivity": 0.7777777777777778,
+        "specificity": 0.5866666666666667,
+        "precision": 0.7832167832167832,
+        "f1": 0.7804878048780488,
+        "auc": 0.7592592592592593
+      }
+    }
+  },
+  "validation_sensitivity_target": 0.89,
+  "method": "mean",
+  "checkpoints": {
+    "refined-spectrum": {
+      "parent": "phase-spectrum",
+      "seed": 203,
+      "epoch": 2,
+      "validation_auc": 0.7335500348270259,
+      "records": 3723,
+      "windows": 17443
+    },
+    "refined-dynamic": {
+      "parent": "phase-dynamic",
+      "seed": 207,
+      "epoch": 1,
+      "validation_auc": 0.7262131413977246,
+      "records": 3723,
+      "windows": 17443
+    },
+    "specialist": {
+      "seed": 311,
+      "epoch": 11,
+      "validation_auc": 0.784861852797771,
+      "records": 1612,
+      "windows": 6091
+    }
+  }
+}

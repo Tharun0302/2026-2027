@@ -1,0 +1,283 @@
+{
+  "preprocessing": "pcg-1.1",
+  "fs": 2000,
+  "band": [
+    20,
+    400
+  ],
+  "classes": {
+    "0": "normal",
+    "1": "abnormal"
+  },
+  "records": 4486,
+  "sources": {
+    "a": {
+      "count": 392,
+      "abnormal": 276,
+      "splits": {
+        "train": 0,
+        "val": 0,
+        "test": 392
+      }
+    },
+    "b": {
+      "count": 368,
+      "abnormal": 73,
+      "splits": {
+        "train": 0,
+        "val": 368,
+        "test": 0
+      }
+    },
+    "c": {
+      "count": 27,
+      "abnormal": 20,
+      "splits": {
+        "train": 27,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "circor": {
+      "count": 1612,
+      "abnormal": 358,
+      "splits": {
+        "train": 1612,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "d": {
+      "count": 52,
+      "abnormal": 26,
+      "splits": {
+        "train": 52,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "e": {
+      "count": 1926,
+      "abnormal": 146,
+      "splits": {
+        "train": 1926,
+        "val": 0,
+        "test": 0
+      }
+    },
+    "f": {
+      "count": 109,
+      "abnormal": 31,
+      "splits": {
+        "train": 109,
+        "val": 0,
+        "test": 0
+      }
+    }
+  },
+  "version": "pcg-v4",
+  "selected": "phase-mix",
+  "components": {
+    "phase-mix": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum",
+      "phase-dynamic",
+      "adapted"
+    ],
+    "phase-pair": [
+      "phase-spectrum",
+      "phase-dynamic"
+    ],
+    "transfer-mix": [
+      "adapted",
+      "cnn-gru",
+      "phase-spectrum"
+    ],
+    "spectrum-mix": [
+      "cnn",
+      "cnn-gru",
+      "phase-spectrum"
+    ],
+    "dynamic-mix": [
+      "cnn",
+      "cnn-gru",
+      "phase-dynamic"
+    ]
+  },
+  "runs": {
+    "phase-mix": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            74,
+            221
+          ],
+          [
+            7,
+            66
+          ]
+        ],
+        "accuracy": 0.3804347826086957,
+        "balanced_accuracy": 0.5774785233341072,
+        "sensitivity": 0.9041095890410958,
+        "specificity": 0.25084745762711863,
+        "precision": 0.22996515679442509,
+        "f1": 0.36666666666666664,
+        "auc": 0.738518690503831
+      },
+      "threshold": 0.13267653863877057,
+      "test": {
+        "count": 392,
+        "confusion": [
+          [
+            75,
+            41
+          ],
+          [
+            69,
+            207
+          ]
+        ],
+        "accuracy": 0.7193877551020408,
+        "balanced_accuracy": 0.6982758620689655,
+        "sensitivity": 0.75,
+        "specificity": 0.646551724137931,
+        "precision": 0.8346774193548387,
+        "f1": 0.7900763358778626,
+        "auc": 0.7550287356321839
+      },
+      "eligible_test": {
+        "count": 219,
+        "confusion": [
+          [
+            59,
+            16
+          ],
+          [
+            48,
+            96
+          ]
+        ],
+        "accuracy": 0.7077625570776256,
+        "balanced_accuracy": 0.7266666666666666,
+        "sensitivity": 0.6666666666666666,
+        "specificity": 0.7866666666666666,
+        "precision": 0.8571428571428571,
+        "f1": 0.75,
+        "auc": 0.7750925925925926
+      }
+    },
+    "phase-pair": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            85,
+            210
+          ],
+          [
+            7,
+            66
+          ]
+        ],
+        "accuracy": 0.41032608695652173,
+        "balanced_accuracy": 0.5961225911307174,
+        "sensitivity": 0.9041095890410958,
+        "specificity": 0.288135593220339,
+        "precision": 0.2391304347826087,
+        "f1": 0.37822349570200575,
+        "auc": 0.7295565358718364
+      },
+      "threshold": 0.1513642743229866
+    },
+    "transfer-mix": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            89,
+            206
+          ],
+          [
+            7,
+            66
+          ]
+        ],
+        "accuracy": 0.421195652173913,
+        "balanced_accuracy": 0.6029022521476666,
+        "sensitivity": 0.9041095890410958,
+        "specificity": 0.3016949152542373,
+        "precision": 0.2426470588235294,
+        "f1": 0.3826086956521739,
+        "auc": 0.7319247736243325
+      },
+      "threshold": 0.19014783576130867
+    },
+    "spectrum-mix": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            92,
+            203
+          ],
+          [
+            7,
+            66
+          ]
+        ],
+        "accuracy": 0.42934782608695654,
+        "balanced_accuracy": 0.6079869979103785,
+        "sensitivity": 0.9041095890410958,
+        "specificity": 0.31186440677966104,
+        "precision": 0.24535315985130113,
+        "f1": 0.38596491228070173,
+        "auc": 0.7363826329231483
+      },
+      "threshold": 0.15324505713457862
+    },
+    "dynamic-mix": {
+      "validation": {
+        "count": 368,
+        "confusion": [
+          [
+            73,
+            222
+          ],
+          [
+            7,
+            66
+          ]
+        ],
+        "accuracy": 0.37771739130434784,
+        "balanced_accuracy": 0.57578360807987,
+        "sensitivity": 0.9041095890410958,
+        "specificity": 0.24745762711864408,
+        "precision": 0.22916666666666666,
+        "f1": 0.3656509695290859,
+        "auc": 0.7376364058509404
+      },
+      "threshold": 0.11154228300923326
+    }
+  },
+  "validation_sensitivity_target": 0.9,
+  "checkpoints": {
+    "phase-spectrum": {
+      "seed": 73,
+      "epoch": 14,
+      "validation_auc": 0.719619224518226
+    },
+    "phase-dynamic": {
+      "seed": 79,
+      "epoch": 13,
+      "validation_auc": 0.7161365219410262
+    },
+    "adapted": {
+      "seed": 101,
+      "epoch": 6,
+      "validation_auc": 0.7155328534943115
+    }
+  }
+}
