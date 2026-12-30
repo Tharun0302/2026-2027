@@ -10,11 +10,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
     DATABASE_URL=sqlite:////tmp/cardiosense.db
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
-    && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --create-home cardiosense
+RUN useradd --system --create-home cardiosense
 COPY backend/runtime.in backend/requirements.txt ./backend/
-RUN python -m pip install --no-cache-dir -c backend/requirements.txt -r backend/runtime.in
+# Linux wheels bundle FFmpeg and libsndfile without the desktop media stack.
+RUN python -m pip install --no-cache-dir --only-binary=:all: --timeout 90 \
+        -c backend/requirements.txt -r backend/runtime.in imageio-ffmpeg==0.8.2 \
+    && ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg \
+    && ffmpeg -version && python -c "import soundfile"
 COPY alembic.ini ./
 COPY backend/ ./backend/
 COPY --from=ui /app/frontend/dist ./frontend/dist
