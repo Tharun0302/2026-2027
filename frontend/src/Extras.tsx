@@ -31,7 +31,7 @@ export function Chat() {
           Ask about saved sessions
         </h2>
         <p>
-          Answers are calculated locally from your history. Messages last until
+          CardioSense uses your saved history to answer. Messages last until
           you leave this page.
         </p>
         <div className="actions">

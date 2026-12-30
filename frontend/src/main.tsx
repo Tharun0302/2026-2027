@@ -302,6 +302,13 @@ function App() {
           </Link>
         </header>
         <article>
+          {import.meta.env.VITE_HOSTED_DEMO === "1" && (
+            <p className="warn">
+              <b>Public demo.</b> Use synthetic audio and test accounts only.
+              The server processes uploads. Accounts and saved sessions disappear
+              when the service sleeps, restarts or redeploys.
+            </p>
+          )}
           {user === undefined ? (
             <p>Opening CardioSense…</p>
           ) : (

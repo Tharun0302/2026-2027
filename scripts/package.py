@@ -25,6 +25,7 @@ include = [
     "docs/*.json",
     "backend/**/*.py",
     "backend/requirements.*",
+    "backend/runtime.in",
     "tests/*.ts",
     "tests/*.py",
     "frontend/src/*.ts",

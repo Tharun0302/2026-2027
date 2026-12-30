@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cardiosense-2026-2027
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: SECURE_COOKIE
+        value: "1"

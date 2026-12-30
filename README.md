@@ -2,6 +2,16 @@
 
 A browser-based heart sound recorder and research demonstration. Use it for a college project. A phone recording cannot establish whether you have a heart problem. Contact a healthcare professional with concerns. For severe symptoms such as severe chest pain, severe difficulty breathing or fainting, contact local emergency services immediately. Do not wait for app results. See [NHS emergency guidance](https://www.nhs.uk/conditions/heart-attack/).
 
+## Deploy a demo on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Tharun0302/2026-2027)
+
+Sign in to Render, allow access to this repository if prompted, and review the Blueprint from `main`. Confirm one **Free** Docker web service in Singapore. Render builds the frontend, installs FFmpeg and the API dependencies, and runs database migrations on startup. No separate static site, build command or API key is needed.
+
+Once the service is live, open its HTTPS URL. Check that `/api/v1/health` returns `{"ok":true,"database":"sqlite"}` and try a synthetic WAV on **Record**. If the button cannot access the repository, choose **New → Blueprint** in the Render dashboard, connect `Tharun0302/2026-2027` and select the root `render.yaml`.
+
+Use synthetic clips and disposable test accounts only. The [free service](https://render.com/docs/free) sleeps after 15 idle minutes. SQLite accounts, history and retained audio disappear on sleep, restart or redeploy. The GitHub deployment excludes the local database, research recordings and trained weights. Recording and signal analysis work independently of the optional research classifier.
+
 ## Start on this Windows computer
 
 Open [CardioSense](http://127.0.0.1:8000) if the server is already running. Otherwise double-click **Start-CardioSense.cmd** in the prepared folder, or run the commands below from PowerShell. Leave the terminal open. Stop a foreground server with Ctrl+C.
